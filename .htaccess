@@ -1,0 +1,35 @@
+# Proteção geral do site TV Aberta São Paulo (Apache)
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear arquivos ocultos e sensíveis (.htaccess, .git, .env, .md, .json, .jsonl, .log)
+    RewriteRule ^(\.|config/|app/|data/|includes/|storage/|README\.md$) - [F,L]
+
+    # Redirecionar URLs sem .php internamente (ex: /programacao -> programacao.php)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([a-zA-Z0-9_-]+)/?$ $1.php [L,QSA]
+</IfModule>
+
+# Bloquear acesso direto a arquivos sensíveis caso mod_rewrite esteja indisponível
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|sql|json|jsonl|md|lock|env)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always unset X-Powered-By
+</IfModule>

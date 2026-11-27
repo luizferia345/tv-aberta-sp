@@ -1,0 +1,22 @@
+# IDE / Editor
+.vscode/
+.idea/
+
+# Planilhas e arquivos internos não publicados
+imagens/*.xlsx
+*.xlsx
+
+# Build estático gerado para preview (GitHub Pages)
+dist/
+
+# Armazenamento em tempo de execução (mensagens e rate limit)
+storage/ratelimit/*
+!storage/ratelimit/.gitkeep
+storage/submissions/*
+!storage/submissions/.gitkeep
+
+# Logs e sistema operacional
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
