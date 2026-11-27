@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="TV Aberta São Paulo">
+  <defs>
+    <linearGradient id="tvaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E11D48" />
+      <stop offset="55%" stop-color="#B91C1C" />
+      <stop offset="100%" stop-color="#7F1D1D" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="56" height="44" rx="12" fill="url(#tvaGrad)" />
+  <rect x="8" y="14" width="48" height="36" rx="9" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+  <path d="M25 23 L43 32 L25 41 Z" fill="#FFFFFF" />
+  <circle cx="49" cy="21" r="3.5" fill="#FCA5A5" />
+  <path d="M24 54 L40 54" stroke="#F87171" stroke-width="3" stroke-linecap="round" />
+</svg>
